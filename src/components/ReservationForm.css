@@ -1,0 +1,70 @@
+.reservation-form,
+.reservation-confirmation {
+  display: grid;
+  gap: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.reservation-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--cream);
+  font-weight: 800;
+}
+
+.reservation-form input,
+.reservation-form select,
+.reservation-form textarea {
+  width: 100%;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(255, 252, 246, 0.96);
+  color: var(--ink);
+  padding: 14px 16px;
+}
+
+.reservation-form textarea {
+  resize: vertical;
+}
+
+.reservation-form button,
+.reservation-confirmation button {
+  min-height: 56px;
+  border: 2px solid var(--orange);
+  border-radius: 6px;
+  background: var(--orange);
+  color: var(--black);
+  padding: 14px 22px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.reservation-confirmation {
+  border: 2px solid rgba(245, 234, 216, 0.22);
+  border-radius: 16px;
+  background: rgba(8, 7, 6, 0.72);
+  padding: 28px;
+  color: var(--cream);
+}
+
+.reservation-confirmation h3 {
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: 42px;
+  line-height: 1;
+}
+
+.reservation-confirmation p {
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

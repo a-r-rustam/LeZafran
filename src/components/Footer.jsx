@@ -23,7 +23,7 @@ function Footer({ onNavigateMenu }) {
           The Menu
         </button>
         <a href="#reservations">Reservations</a>
-        <a href="#contact">Contact</a>
+        <a href="#reservations">Contact</a>
       </nav>
     </footer>
   )

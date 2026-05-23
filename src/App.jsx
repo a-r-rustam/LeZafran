@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import OrdersPage from './components/OrdersPage'
+import Toast from './components/Toast'
 import HomePage from './pages/HomePage'
 import MenuPage from './pages/MenuPage'
+import ReservationsPage from './pages/ReservationsPage'
 import './App.css'
 
 const initialDiningDetails = {
@@ -35,6 +37,7 @@ function App() {
   )
   const [diningDetails, setDiningDetails] = useState(initialDiningDetails)
   const [latestOrder, setLatestOrder] = useState(null)
+  const [toastMessage, setToastMessage] = useState('')
 
   const subtotal = cart.reduce(
     (runningTotal, item) => runningTotal + item.price * item.quantity,
@@ -50,6 +53,21 @@ function App() {
   useEffect(() => {
     localStorage.setItem('lezafran-orders', JSON.stringify(orders))
   }, [orders])
+
+  useEffect(() => {
+    if (!toastMessage) {
+      return undefined
+    }
+
+    const timeoutId = window.setTimeout(() => setToastMessage(''), 2200)
+
+    return () => window.clearTimeout(timeoutId)
+  }, [toastMessage])
+
+  function showToast(message) {
+    setToastMessage('')
+    window.setTimeout(() => setToastMessage(message), 0)
+  }
 
   function scrollToSection(sectionId) {
     window.setTimeout(() => {
@@ -76,6 +94,13 @@ function App() {
     }, 0)
   }
 
+  function showReservationsPage() {
+    setActivePage('reservations')
+    window.setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }, 0)
+  }
+
   function addToCart(dish) {
     setCart((currentCart) => {
       const existingDish = currentCart.find((item) => item.id === dish.id)
@@ -90,9 +115,12 @@ function App() {
 
       return [...currentCart, { ...dish, quantity: 1 }]
     })
+    showToast(`"${dish.name}" Added to cart`)
   }
 
   function changeQuantity(dishId, amount) {
+    const dish = cart.find((item) => item.id === dishId)
+
     setCart((currentCart) =>
       currentCart
         .map((item) =>
@@ -102,12 +130,22 @@ function App() {
         )
         .filter((item) => item.quantity > 0),
     )
+
+    if (dish && amount < 0 && dish.quantity === 1) {
+      showToast(`"${dish.name}" removed`)
+    }
   }
 
   function removeFromCart(dishId) {
+    const dish = cart.find((item) => item.id === dishId)
+
     setCart((currentCart) =>
       currentCart.filter((item) => item.id !== dishId),
     )
+
+    if (dish) {
+      showToast(`"${dish.name}" removed`)
+    }
   }
 
   function placeOrder(customerInfo) {
@@ -131,6 +169,27 @@ function App() {
     return order
   }
 
+  function cancelOrder(orderId, cancellation) {
+    const canceledAt = new Date().toISOString()
+
+    setOrders((currentOrders) =>
+      currentOrders.map((order) =>
+        order.id === orderId
+          ? {
+              ...order,
+              status: 'Canceled',
+              cancellation: {
+                ...cancellation,
+                canceledAt,
+              },
+            }
+          : order,
+      ),
+    )
+
+    showToast(`"${orderId}" canceled`)
+  }
+
   return (
     <div className="app-shell">
       <Navbar
@@ -139,10 +198,23 @@ function App() {
         onNavigateHome={showHome}
         onNavigateMenu={showMenu}
         onNavigateOrders={showOrders}
+        onNavigateReservations={showReservationsPage}
       />
+      <Toast message={toastMessage} />
 
       {activePage === 'orders' ? (
-        <OrdersPage orders={orders} onStartOrder={showMenu} />
+        <OrdersPage
+          orders={orders}
+          onCancelOrder={cancelOrder}
+          onStartOrder={showMenu}
+          onViewReservations={showReservationsPage}
+        />
+      ) : activePage === 'reservations' ? (
+        <ReservationsPage
+          onNavigateMenu={showMenu}
+          onNavigateOrders={showOrders}
+          reservations={orders.filter((order) => order.dining.option === 'Dine-in')}
+        />
       ) : activePage === 'menu' ? (
         <MenuPage
           cart={cart}
@@ -157,7 +229,10 @@ function App() {
           totals={{ subtotal, serviceFee, total }}
         />
       ) : (
-        <HomePage onNavigateMenu={showMenu} onNavigateReservations={showHome} />
+        <HomePage
+          onNavigateMenu={showMenu}
+          onNavigateReservations={showReservationsPage}
+        />
       )}
     </div>
   )

@@ -7,6 +7,7 @@ function Navbar({
   onNavigateHome,
   onNavigateMenu,
   onNavigateOrders,
+  onNavigateReservations,
 }) {
   return (
     <header className="navbar">
@@ -25,10 +26,14 @@ function Navbar({
         <button type="button" onClick={onNavigateMenu}>
           The Menu
         </button>
-        <button type="button" onClick={() => onNavigateHome('reservations')}>
+        <button
+          className={activePage === 'reservations' ? 'is-active' : ''}
+          type="button"
+          onClick={onNavigateReservations}
+        >
           Reservations
         </button>
-        <button type="button" onClick={() => onNavigateHome('contact')}>
+        <button type="button" onClick={() => onNavigateHome('reservations')}>
           Contact
         </button>
       </nav>
@@ -45,7 +50,7 @@ function Navbar({
         <button
           className="navbar-order"
           type="button"
-          onClick={() => onNavigateHome('reservations')}
+          onClick={onNavigateReservations}
         >
           Book a Table
         </button>

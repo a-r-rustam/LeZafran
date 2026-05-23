@@ -1,20 +1,35 @@
+import ContactSection from '../components/ContactSection'
 import DiscoverMenuSection from '../components/DiscoverMenuSection'
 import Footer from '../components/Footer'
 import HeroMarquee from '../components/HeroMarquee'
-import ReservationsSection from '../components/ReservationsSection'
+import ReviewsSection from '../components/ReviewsSection'
+import ScrollReveal from '../components/ScrollReveal'
 import WelcomeSection from '../components/WelcomeSection'
 
 function HomePage({ onNavigateMenu, onNavigateReservations }) {
   return (
     <main>
       <HeroMarquee />
-      <WelcomeSection />
-      <DiscoverMenuSection
-        onNavigateMenu={onNavigateMenu}
-        onNavigateReservations={() => onNavigateReservations('reservations')}
-      />
-      <ReservationsSection onNavigateMenu={onNavigateMenu} />
-      <Footer onNavigateMenu={onNavigateMenu} />
+      <ScrollReveal revealKey="home-welcome">
+        <WelcomeSection />
+      </ScrollReveal>
+      <ScrollReveal revealKey="home-discover-menu">
+        <DiscoverMenuSection
+          onNavigateMenu={onNavigateMenu}
+          onNavigateReservations={() => onNavigateReservations('reservations')}
+        />
+      </ScrollReveal>
+      <ScrollReveal revealKey="home-reviews">
+        <ReviewsSection
+          onBookTable={() => onNavigateReservations('reservations')}
+        />
+      </ScrollReveal>
+      <ScrollReveal revealKey="home-contact">
+        <ContactSection />
+      </ScrollReveal>
+      <ScrollReveal revealKey="home-footer">
+        <Footer onNavigateMenu={onNavigateMenu} />
+      </ScrollReveal>
     </main>
   )
 }

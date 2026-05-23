@@ -1,0 +1,39 @@
+.toast {
+  max-width: min(420px, calc(100% - 32px));
+  min-height: 54px;
+  border: 2px solid var(--black);
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--black);
+  box-shadow: 5px 5px 0 var(--black);
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 80;
+  animation: toast-in 220ms ease both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 560px) {
+  .toast {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+  }
+}

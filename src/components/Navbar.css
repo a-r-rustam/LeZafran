@@ -72,11 +72,13 @@
 .navbar-brand:hover,
 .navbar-brand:focus-visible,
 .navbar nav button:hover,
+.navbar nav button.is-active,
 .navbar nav button:focus-visible {
   color: var(--black);
   transform: translateY(-3px) rotate(-1deg);
 }
 
+.navbar nav button.is-active::before,
 .navbar nav button:hover::before,
 .navbar nav button:focus-visible::before {
   transform: translateY(0) rotate(0deg);
