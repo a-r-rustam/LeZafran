@@ -17,7 +17,7 @@ function Cart({
     <section className="cart-section" id="cart">
       <div className="cart-heading">
         <p className="section-label">Checkout</p>
-        <h2>Build tonight's order</h2>
+        <h2>Build your LeZafran order</h2>
       </div>
 
       {latestOrder && (

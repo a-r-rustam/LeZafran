@@ -7,7 +7,8 @@ function OrderConfirmation({ order, onViewOrders }) {
         <span>Order confirmed</span>
         <strong>{order.id}</strong>
         <p>
-          {order.dining.option} is set for {order.dining.time}.
+          Your LeZafran {order.dining.option.toLowerCase()} is set for{' '}
+          {order.dining.time}.
         </p>
       </div>
 

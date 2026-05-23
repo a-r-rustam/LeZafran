@@ -1,12 +1,8 @@
 import { useEffect, useState } from 'react'
-import Cart from './components/Cart'
-import DiningSection from './components/DiningSection'
-import Footer from './components/Footer'
-import HeroMarquee from './components/HeroMarquee'
-import MenuSection from './components/MenuSection'
 import Navbar from './components/Navbar'
 import OrdersPage from './components/OrdersPage'
-import WelcomeSection from './components/WelcomeSection'
+import HomePage from './pages/HomePage'
+import MenuPage from './pages/MenuPage'
 import './App.css'
 
 const initialDiningDetails = {
@@ -32,10 +28,10 @@ function readStoredValue(key, fallbackValue) {
 function App() {
   const [activePage, setActivePage] = useState('home')
   const [cart, setCart] = useState(() =>
-    readStoredValue('maison-noir-cart', []),
+    readStoredValue('lezafran-cart', []),
   )
   const [orders, setOrders] = useState(() =>
-    readStoredValue('maison-noir-orders', []),
+    readStoredValue('lezafran-orders', []),
   )
   const [diningDetails, setDiningDetails] = useState(initialDiningDetails)
   const [latestOrder, setLatestOrder] = useState(null)
@@ -48,12 +44,37 @@ function App() {
   const total = subtotal + serviceFee
 
   useEffect(() => {
-    localStorage.setItem('maison-noir-cart', JSON.stringify(cart))
+    localStorage.setItem('lezafran-cart', JSON.stringify(cart))
   }, [cart])
 
   useEffect(() => {
-    localStorage.setItem('maison-noir-orders', JSON.stringify(orders))
+    localStorage.setItem('lezafran-orders', JSON.stringify(orders))
   }, [orders])
+
+  function scrollToSection(sectionId) {
+    window.setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+    }, 0)
+  }
+
+  function showHome(sectionId = 'home') {
+    setActivePage('home')
+    scrollToSection(sectionId)
+  }
+
+  function showMenu() {
+    setActivePage('menu')
+    window.setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }, 0)
+  }
+
+  function showOrders() {
+    setActivePage('orders')
+    window.setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }, 0)
+  }
 
   function addToCart(dish) {
     setCart((currentCart) => {
@@ -91,7 +112,7 @@ function App() {
 
   function placeOrder(customerInfo) {
     const order = {
-      id: `MN-${String(Date.now()).slice(-6)}`,
+      id: `LZ-${String(Date.now()).slice(-6)}`,
       createdAt: new Date().toISOString(),
       customer: customerInfo,
       dining: diningDetails,
@@ -115,33 +136,28 @@ function App() {
       <Navbar
         activePage={activePage}
         orderCount={orders.length}
-        onShowHome={() => setActivePage('home')}
-        onShowOrders={() => setActivePage('orders')}
+        onNavigateHome={showHome}
+        onNavigateMenu={showMenu}
+        onNavigateOrders={showOrders}
       />
 
       {activePage === 'orders' ? (
-        <OrdersPage orders={orders} onStartOrder={() => setActivePage('home')} />
+        <OrdersPage orders={orders} onStartOrder={showMenu} />
+      ) : activePage === 'menu' ? (
+        <MenuPage
+          cart={cart}
+          diningDetails={diningDetails}
+          latestOrder={latestOrder}
+          onAddToCart={addToCart}
+          onChangeDining={setDiningDetails}
+          onChangeQuantity={changeQuantity}
+          onPlaceOrder={placeOrder}
+          onRemoveItem={removeFromCart}
+          onViewOrders={showOrders}
+          totals={{ subtotal, serviceFee, total }}
+        />
       ) : (
-        <main>
-          <HeroMarquee />
-          <WelcomeSection />
-          <MenuSection onAddToCart={addToCart} />
-          <DiningSection
-            diningDetails={diningDetails}
-            onChange={setDiningDetails}
-          />
-          <Cart
-            cart={cart}
-            diningDetails={diningDetails}
-            latestOrder={latestOrder}
-            totals={{ subtotal, serviceFee, total }}
-            onChangeQuantity={changeQuantity}
-            onPlaceOrder={placeOrder}
-            onRemoveItem={removeFromCart}
-            onViewOrders={() => setActivePage('orders')}
-          />
-          <Footer />
-        </main>
+        <HomePage onNavigateMenu={showMenu} onNavigateReservations={showHome} />
       )}
     </div>
   )

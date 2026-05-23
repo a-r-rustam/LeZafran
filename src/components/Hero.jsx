@@ -7,12 +7,12 @@ function Hero() {
         <p className="hero-label">Fine dining ordering</p>
 
         <div className="hero-title-row">
-          <h1>Maison Noir</h1>
-          <span className="hero-shadow-title">Black House</span>
+          <h1>LeZafran</h1>
+          <span className="hero-shadow-title">Saffron House</span>
         </div>
 
         <p className="hero-description">
-          Seasonal plates, polished service, and a curated menu ready for
+          French-Pakistani plates, polished service, and a curated menu ready for
           tonight's table, pickup, or delivery.
         </p>
 
@@ -29,12 +29,12 @@ function Hero() {
         </div>
 
         <div className="hero-course">
-          <strong>Truffle Veloute</strong>
-          <span>Wild mushroom, chive oil, toasted brioche</span>
+          <strong>Saffron Veloute</strong>
+          <span>Wild mushroom, saffron cream, toasted brioche</span>
         </div>
 
         <div className="hero-course">
-          <strong>Rosemary Lamb Rack</strong>
+          <strong>Masala Lamb Rack</strong>
           <span>Black garlic jus, potato pave, baby leek</span>
         </div>
 

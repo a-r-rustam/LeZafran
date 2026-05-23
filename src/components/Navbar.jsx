@@ -1,48 +1,54 @@
+import logo from '../assets/logo/LeZafranLogo.png'
 import './Navbar.css'
 
 function Navbar({
   activePage,
   orderCount,
-  onShowHome,
-  onShowOrders,
+  onNavigateHome,
+  onNavigateMenu,
+  onNavigateOrders,
 }) {
   return (
     <header className="navbar">
-      <button className="navbar-brand" type="button" onClick={onShowHome}>
-        MAISON NOIR
+      <button
+        className="navbar-brand"
+        type="button"
+        onClick={() => onNavigateHome('home')}
+      >
+        <img src={logo} alt="LeZafran" />
       </button>
 
       <nav aria-label="Primary">
-        <a href="#restaurant" onClick={onShowHome}>
+        <button type="button" onClick={() => onNavigateHome('restaurant')}>
           The Restaurant
-        </a>
-        <a href="#menu" onClick={onShowHome}>
+        </button>
+        <button type="button" onClick={onNavigateMenu}>
           The Menu
-        </a>
-        <a href="#order-setup" onClick={onShowHome}>
+        </button>
+        <button type="button" onClick={() => onNavigateHome('reservations')}>
           Reservations
-        </a>
-        <a href="#contact" onClick={onShowHome}>
+        </button>
+        <button type="button" onClick={() => onNavigateHome('contact')}>
           Contact
-        </a>
+        </button>
       </nav>
 
       <div className="navbar-actions">
         <button
           className={`navbar-orders ${activePage === 'orders' ? 'is-active' : ''}`}
           type="button"
-          onClick={onShowOrders}
+          onClick={onNavigateOrders}
         >
           My orders <span>{orderCount}</span>
         </button>
 
-        <a
+        <button
           className="navbar-order"
-          href={activePage === 'home' ? '#order-setup' : '#home'}
-          onClick={onShowHome}
+          type="button"
+          onClick={() => onNavigateHome('reservations')}
         >
           Book a Table
-        </a>
+        </button>
       </div>
     </header>
   )

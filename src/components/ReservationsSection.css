@@ -1,0 +1,56 @@
+.reservations-section {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  border-top: 3px solid var(--black);
+  padding: 92px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.72fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.reservations-section h2 {
+  max-width: 720px;
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: 74px;
+  line-height: 0.9;
+}
+
+.reservation-card {
+  border: 3px solid var(--black);
+  border-radius: 24px;
+  background: var(--orange);
+  box-shadow: 7px 7px 0 var(--black);
+  padding: 30px;
+}
+
+.reservation-card p {
+  margin: 0;
+  color: var(--black);
+  font-size: 18px;
+}
+
+.reservation-card button {
+  min-height: 52px;
+  margin-top: 22px;
+  border: 2px solid var(--black);
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--cream);
+  padding: 12px 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .reservations-section {
+    width: calc(100% - 28px);
+    grid-template-columns: 1fr;
+    padding: 68px 0;
+  }
+
+  .reservations-section h2 {
+    font-size: 48px;
+  }
+}

@@ -31,8 +31,19 @@
   text-transform: uppercase;
 }
 
+.footer-section button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+}
+
 .footer-section a:hover,
-.footer-section a:focus-visible {
+.footer-section a:focus-visible,
+.footer-section button:hover,
+.footer-section button:focus-visible {
   color: var(--orange);
 }
 

@@ -11,7 +11,7 @@ const diningOptions = [
     id: 'Pickup',
     times: ['5:45 PM', '6:45 PM', '7:45 PM'],
     title: 'Curated pickup',
-    detail: 'Collect your order hot from the Maison Noir counter.',
+    detail: 'Collect your order hot from the LeZafran counter.',
   },
   {
     id: 'Delivery',

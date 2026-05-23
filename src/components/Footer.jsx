@@ -1,18 +1,29 @@
 import './Footer.css'
 
-function Footer() {
+function Footer({ onNavigateMenu }) {
+  function handleMenuClick() {
+    if (onNavigateMenu) {
+      onNavigateMenu()
+    }
+  }
+
   return (
     <footer className="footer-section" id="contact">
       <div>
-        <strong>MAISON NOIR</strong>
-        <p>Refined French cuisine, tasting menus, private dining, and reservations.</p>
+        <strong>LeZafran</strong>
+        <p>
+          French-inspired Pakistani fine dining, tasting menus, private dining,
+          and reservations.
+        </p>
       </div>
 
       <nav aria-label="Footer">
         <a href="#restaurant">The Restaurant</a>
-        <a href="#menu">The Menu</a>
-        <a href="#order-setup">Reservations</a>
-        <a href="#cart">Checkout</a>
+        <button type="button" onClick={handleMenuClick}>
+          The Menu
+        </button>
+        <a href="#reservations">Reservations</a>
+        <a href="#contact">Contact</a>
       </nav>
     </footer>
   )

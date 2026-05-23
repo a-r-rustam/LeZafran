@@ -1,0 +1,115 @@
+.discover-menu-section {
+  padding: 72px 0 90px;
+  overflow: hidden;
+}
+
+.discover-napkin {
+  width: min(720px, calc(100% - 48px));
+  min-height: 320px;
+  margin: 0 auto -74px;
+  border: 3px solid var(--black);
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, rgba(8, 7, 6, 0.04) 25%, transparent 25%) 0 0 / 28px 28px,
+    #fff7e7;
+  box-shadow: 8px 8px 0 var(--black);
+  display: grid;
+  place-items: center;
+  transform: rotate(-2deg);
+  position: relative;
+  z-index: 2;
+}
+
+.discover-napkin img {
+  width: min(420px, 72%);
+  max-height: 230px;
+  object-fit: contain;
+  display: block;
+}
+
+.discover-card {
+  width: min(860px, calc(100% - 32px));
+  margin: 0 auto 42px;
+  border: 3px solid var(--black);
+  border-radius: 24px;
+  background: var(--black);
+  color: var(--cream);
+  box-shadow: 8px 8px 0 var(--orange);
+  padding: 48px;
+  text-align: center;
+  position: relative;
+  z-index: 3;
+}
+
+.discover-card p {
+  margin: 0 0 14px;
+  color: var(--orange);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.discover-card h2 {
+  margin: 0;
+  font-family: var(--logo-font);
+  font-size: 64px;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.discover-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.discover-actions button {
+  min-height: 52px;
+  border: 2px solid var(--cream);
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--black);
+  padding: 12px 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--cream);
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.discover-actions button:last-child {
+  background: transparent;
+  color: var(--cream);
+}
+
+.discover-actions button:hover,
+.discover-actions button:focus-visible {
+  transform: translateY(-3px) rotate(-1deg);
+  box-shadow: 6px 6px 0 var(--cream);
+}
+
+@media (max-width: 720px) {
+  .discover-menu-section {
+    padding: 52px 0 70px;
+  }
+
+  .discover-napkin {
+    width: calc(100% - 28px);
+    min-height: 220px;
+    margin-bottom: -48px;
+  }
+
+  .discover-card {
+    padding: 34px 22px;
+  }
+
+  .discover-card h2 {
+    font-size: 42px;
+  }
+
+  .discover-actions button {
+    width: 100%;
+  }
+}

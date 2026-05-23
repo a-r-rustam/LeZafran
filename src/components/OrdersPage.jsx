@@ -21,7 +21,7 @@ function OrdersPage({ orders, onStartOrder }) {
   return (
     <main className="orders-page">
       <section className="orders-heading">
-        <p className="section-label">Maison Noir account</p>
+        <p className="section-label">LeZafran account</p>
         <h1>Reservations and orders</h1>
 
         <div className="orders-filters" aria-label="Order filters">

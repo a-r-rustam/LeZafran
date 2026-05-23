@@ -1,0 +1,43 @@
+.menu-page {
+  padding-top: 118px;
+}
+
+.menu-page-hero {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 46px 0 72px;
+}
+
+.menu-page-hero h1 {
+  max-width: 860px;
+  margin: 0;
+  color: var(--orange);
+  font-family: var(--logo-font);
+  font-size: 88px;
+  line-height: 0.9;
+  text-shadow:
+    4px 4px 0 var(--black),
+    -1px 1px 0 var(--black);
+  transform: rotate(-1.5deg);
+}
+
+.menu-page-hero p:last-child {
+  max-width: 640px;
+  margin: 28px 0 0;
+  color: var(--soft-ink);
+  font-size: 19px;
+}
+
+@media (max-width: 680px) {
+  .menu-page {
+    padding-top: 180px;
+  }
+
+  .menu-page-hero {
+    width: calc(100% - 28px);
+  }
+
+  .menu-page-hero h1 {
+    font-size: 52px;
+  }
+}

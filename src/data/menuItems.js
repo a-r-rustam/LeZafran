@@ -68,7 +68,7 @@ export const menuItems = [
   },
   {
     id: 6,
-    name: 'Noir Espresso Tonic',
+    name: 'LeZafran Espresso Tonic',
     category: 'Drinks',
     price: 11,
     description:
