@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Ultra&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --page-bg: #efe3cf;
+  --cream: #f5ead8;
+  --cream-deep: #e0caa8;
+  --ink: #17120d;
+  --soft-ink: #4b392c;
+  --black: #080706;
+  --orange: #f36b21;
+  --orange-deep: #bd471a;
+  --gold: #b98536;
+  --line: rgba(23, 18, 13, 0.22);
+  --dark-line: rgba(245, 234, 216, 0.18);
+  --panel-bg: #f7eddd;
+  --panel-soft: #ead9bf;
+  --text: var(--ink);
+  --muted: var(--soft-ink);
+  --sage: #7f855b;
+  --rose: #a85f47;
+  --display-font: 'Cormorant Garamond', Didot, 'Bodoni 72', Georgia, serif;
+  --logo-font: 'Ultra', 'Cooper Black', 'Arial Black', serif;
+  --body-font: 'Inter', Arial, Helvetica, sans-serif;
+  font-family: var(--body-font);
+  color: var(--text);
+  background: var(--page-bg);
+  font-synthesis: none;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--page-bg);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body,
+button,
+input,
+select {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
