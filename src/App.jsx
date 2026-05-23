@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import CursorFollower from './components/CursorFollower'
 import Navbar from './components/Navbar'
 import OrdersPage from './components/OrdersPage'
 import Toast from './components/Toast'
@@ -380,6 +381,7 @@ function App() {
 
   return (
     <div className="app-shell">
+      <CursorFollower />
       <Navbar
         activePage={activePage}
         orderCount={combinedRecords.length}

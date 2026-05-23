@@ -16,8 +16,18 @@
   display: grid;
   place-items: center;
   transform: rotate(-2deg);
+  transition:
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
   position: relative;
   z-index: 2;
+}
+
+.discover-menu-section:hover .discover-napkin,
+.discover-menu-section:focus-within .discover-napkin {
+  box-shadow: 11px 13px 0 var(--black);
+  transform: translateY(-76px) rotate(-4deg) scale(1.02);
 }
 
 .discover-napkin img {
@@ -101,6 +111,11 @@
     margin-bottom: -48px;
   }
 
+  .discover-menu-section:hover .discover-napkin,
+  .discover-menu-section:focus-within .discover-napkin {
+    transform: translateY(-42px) rotate(-3deg) scale(1.015);
+  }
+
   .discover-card {
     padding: 34px 22px;
   }
@@ -111,5 +126,18 @@
 
   .discover-actions button {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discover-napkin {
+    transition: none;
+    will-change: auto;
+  }
+
+  .discover-menu-section:hover .discover-napkin,
+  .discover-menu-section:focus-within .discover-napkin {
+    box-shadow: 8px 8px 0 var(--black);
+    transform: rotate(-2deg);
   }
 }

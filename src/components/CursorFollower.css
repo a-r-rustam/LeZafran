@@ -1,0 +1,36 @@
+.cursor-follower {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--orange);
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: 0 0 18px rgba(243, 107, 33, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  transition:
+    opacity 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+  will-change: transform;
+}
+
+.cursor-follower.is-visible {
+  opacity: 1;
+}
+
+.cursor-follower.is-hovering {
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 1px rgba(8, 7, 6, 0.18),
+    0 0 24px rgba(243, 107, 33, 0.28);
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-follower {
+    display: none;
+  }
+}
