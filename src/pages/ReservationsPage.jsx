@@ -6,7 +6,13 @@ import './ReservationsPage.css'
 
 const salons = ['Saffron Salon', 'Noir Courtyard', 'Velvet Room', 'Amber Alcove']
 
-function ReservationsPage({ onNavigateMenu, onNavigateOrders, reservations }) {
+function ReservationsPage({
+  onClearCanceledReservation,
+  onNavigateMenu,
+  onNavigateOrders,
+  onStartReservationCheckout,
+  reservations,
+}) {
   const [parallax, setParallax] = useState({ x: 0, y: 0 })
 
   function moveParallax(event) {
@@ -140,6 +146,16 @@ function ReservationsPage({ onNavigateMenu, onNavigateOrders, reservations }) {
                     </li>
                   ))}
                 </ul>
+
+                {reservation.status === 'Canceled' ? (
+                  <button
+                    className="clear-reservation-detail-button"
+                    type="button"
+                    onClick={() => onClearCanceledReservation(reservation.id)}
+                  >
+                    Clear canceled reservation
+                  </button>
+                ) : null}
               </article>
             ))}
           </div>
@@ -195,6 +211,7 @@ function ReservationsPage({ onNavigateMenu, onNavigateOrders, reservations }) {
           defaultGuests={10}
           diningOptions={['Private Dining', "Chef's Tasting"]}
           minGuests={10}
+          onSubmitReservation={onStartReservationCheckout}
           submitLabel="Request private dining"
         />
       </section>

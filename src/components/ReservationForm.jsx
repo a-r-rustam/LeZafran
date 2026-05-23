@@ -20,6 +20,7 @@ function ReservationForm({
   defaultGuests = 2,
   diningOptions = ['Regular Dining', "Chef's Tasting", 'Private Dining'],
   minGuests = 1,
+  onSubmitReservation,
   submitLabel = 'Send request',
 }) {
   const [reservation, setReservation] = useState(() =>
@@ -36,6 +37,13 @@ function ReservationForm({
 
   function submitReservation(event) {
     event.preventDefault()
+
+    if (onSubmitReservation) {
+      onSubmitReservation(reservation)
+      setReservation(createEmptyReservation(defaultGuests, defaultDiningType))
+      return
+    }
+
     setConfirmedReservation(reservation)
     setReservation(createEmptyReservation(defaultGuests, defaultDiningType))
   }
@@ -66,7 +74,6 @@ function ReservationForm({
             name="name"
             onChange={updateField}
             placeholder="Your name"
-            required
             type="text"
             value={reservation.name}
           />
@@ -78,7 +85,6 @@ function ReservationForm({
             name="phone"
             onChange={updateField}
             placeholder="+92 300 0000000"
-            required
             type="tel"
             value={reservation.phone}
           />
@@ -90,7 +96,6 @@ function ReservationForm({
             name="email"
             onChange={updateField}
             placeholder="you@example.com"
-            required
             type="email"
             value={reservation.email}
           />
@@ -101,7 +106,6 @@ function ReservationForm({
           <input
             name="date"
             onChange={updateField}
-            required
             type="date"
             value={reservation.date}
           />
@@ -112,7 +116,6 @@ function ReservationForm({
           <input
             name="time"
             onChange={updateField}
-            required
             type="time"
             value={reservation.time}
           />
@@ -124,7 +127,6 @@ function ReservationForm({
             min={minGuests}
             name="guests"
             onChange={updateField}
-            required
             type="number"
             value={reservation.guests}
           />

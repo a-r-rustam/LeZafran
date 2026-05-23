@@ -33,7 +33,7 @@ function CheckoutForm({ diningDetails, disabled, onPlaceOrder }) {
     <form className="checkout-form" onSubmit={submitOrder}>
       <div className="checkout-head">
         <p className="section-label">Guest details</p>
-        <h3>Place order</h3>
+        <h3>Continue to checkout</h3>
         <span>
           {diningDetails.option}, {diningDetails.guests || '1'} guests,{' '}
           {diningDetails.time}
@@ -47,7 +47,6 @@ function CheckoutForm({ diningDetails, disabled, onPlaceOrder }) {
             disabled={disabled}
             name="name"
             onChange={updateField}
-            required
             type="text"
             value={customerInfo.name}
           />
@@ -59,7 +58,6 @@ function CheckoutForm({ diningDetails, disabled, onPlaceOrder }) {
             disabled={disabled}
             name="phone"
             onChange={updateField}
-            required
             type="tel"
             value={customerInfo.phone}
           />
@@ -71,7 +69,6 @@ function CheckoutForm({ diningDetails, disabled, onPlaceOrder }) {
             disabled={disabled}
             name="email"
             onChange={updateField}
-            required
             type="email"
             value={customerInfo.email}
           />
@@ -84,7 +81,6 @@ function CheckoutForm({ diningDetails, disabled, onPlaceOrder }) {
               disabled={disabled}
               name="address"
               onChange={updateField}
-              required
               type="text"
               value={customerInfo.address}
             />
@@ -93,7 +89,7 @@ function CheckoutForm({ diningDetails, disabled, onPlaceOrder }) {
       </div>
 
       <button disabled={disabled} type="submit">
-        Confirm order
+        Continue to checkout
       </button>
     </form>
   )

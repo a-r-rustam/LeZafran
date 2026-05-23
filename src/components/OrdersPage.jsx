@@ -13,6 +13,7 @@ const cancellationReasons = [
 function OrdersPage({
   orders,
   onCancelOrder,
+  onClearCanceledOrder,
   onStartOrder,
   onViewReservations,
 }) {
@@ -158,15 +159,26 @@ function OrdersPage({
               </ul>
 
               {order.status === 'Canceled' ? (
-                <div className="cancellation-summary">
-                  <strong>
-                    Refund: ${order.cancellation.refundAmount.toFixed(2)}
-                  </strong>
-                  <span>Reason: {order.cancellation.reason}</span>
-                  {order.cancellation.note ? (
-                    <p>{order.cancellation.note}</p>
-                  ) : null}
-                </div>
+                <>
+                  <div className="cancellation-summary">
+                    <strong>
+                      Refund: ${order.cancellation.refundAmount.toFixed(2)}
+                    </strong>
+                    <span>Reason: {order.cancellation.reason}</span>
+                    {order.cancellation.note ? (
+                      <p>{order.cancellation.note}</p>
+                    ) : null}
+                  </div>
+
+                  <button
+                    className="clear-canceled-button"
+                    type="button"
+                    onClick={() => onClearCanceledOrder(order.id)}
+                  >
+                    Clear canceled{' '}
+                    {order.dining.option === 'Dine-in' ? 'reservation' : 'order'}
+                  </button>
+                </>
               ) : (
                 <button
                   className="cancel-order-button"

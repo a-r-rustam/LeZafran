@@ -51,6 +51,12 @@ function Cart({
             <strong>${totals.subtotal.toFixed(2)}</strong>
             <span>Service fee</span>
             <strong>${totals.serviceFee.toFixed(2)}</strong>
+            {totals.deliveryFee ? (
+              <>
+                <span>Delivery fee</span>
+                <strong>${totals.deliveryFee.toFixed(2)}</strong>
+              </>
+            ) : null}
             <span>Total</span>
             <strong>${totals.total.toFixed(2)}</strong>
           </div>

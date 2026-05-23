@@ -198,9 +198,28 @@
   cursor: pointer;
 }
 
+.clear-canceled-button {
+  width: fit-content;
+  border: 2px solid #b42318;
+  border-radius: 999px;
+  background: transparent;
+  color: #b42318;
+  padding: 9px 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
 .cancel-order-button:hover,
-.cancel-order-button:focus-visible {
+.cancel-order-button:focus-visible,
+.clear-canceled-button:hover,
+.clear-canceled-button:focus-visible {
   color: #7a140d;
+}
+
+.clear-canceled-button:hover,
+.clear-canceled-button:focus-visible {
+  background: rgba(180, 35, 24, 0.09);
 }
 
 .cancellation-summary {

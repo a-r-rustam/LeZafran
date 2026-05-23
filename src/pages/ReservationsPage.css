@@ -319,6 +319,25 @@
   gap: 14px;
 }
 
+.clear-reservation-detail-button {
+  width: fit-content;
+  margin-top: 20px;
+  border: 2px solid #b42318;
+  border-radius: 999px;
+  background: transparent;
+  color: #b42318;
+  padding: 10px 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.clear-reservation-detail-button:hover,
+.clear-reservation-detail-button:focus-visible {
+  background: rgba(180, 35, 24, 0.09);
+  color: #7a140d;
+}
+
 .reservation-empty-card {
   margin-top: 34px;
 }
